@@ -1,0 +1,13 @@
+# Blender backup & autosave files
+*.blend1
+*.blend2
+*.blend@
+*.tmp
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Scratch / temporary intermediates
+scratch/
+renders_tmp/
