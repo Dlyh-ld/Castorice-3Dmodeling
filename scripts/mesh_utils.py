@@ -10,7 +10,7 @@ from mathutils.bvhtree import BVHTree
 
 # Reference-accurate RGBA palette (used for inspection renders and colored .blend)
 PALETTE = {
-    "skin": (0.99, 0.89, 0.84, 1.0),
+    "skin": (1.00, 0.84, 0.77, 1.0),
     "blush": (0.98, 0.67, 0.67, 1.0),
     "hair_light": (0.87, 0.78, 0.95, 1.0),
     "hair_purple": (0.68, 0.48, 0.84, 1.0),
@@ -74,7 +74,7 @@ def get_material(name, roughness=0.55, metallic=0.0):
         return bpy.data.materials[mat_name]
     mat = bpy.data.materials.new(mat_name)
     mat.use_nodes = True
-    bsdf = mat.node_tree.nodes.get("Principled BSDF")
+    bsdf = next((n for n in mat.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
     rgba = PALETTE.get(name, (0.8, 0.8, 0.8, 1.0))
     if bsdf:
         bsdf.inputs["Base Color"].default_value = rgba

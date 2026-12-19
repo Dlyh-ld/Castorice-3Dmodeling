@@ -11,10 +11,10 @@ def setup_studio_lighting(scene):
     world = bpy.data.worlds.get("StudioWorld") or bpy.data.worlds.new("StudioWorld")
     scene.world = world
     world.use_nodes = True
-    bg = world.node_tree.nodes.get("Background")
+    bg = next((n for n in world.node_tree.nodes if n.type == "BACKGROUND"), None)
     if bg:
-        bg.inputs["Color"].default_value = (0.93, 0.92, 0.96, 1.0)
-        bg.inputs["Strength"].default_value = 0.85
+        bg.inputs[0].default_value = (0.28, 0.27, 0.33, 1.0)
+        bg.inputs[1].default_value = 0.42
 
     light_col = bpy.data.collections.get("Studio_Lights")
     if light_col is None:
@@ -37,11 +37,11 @@ def setup_studio_lighting(scene):
 
     target = (-2.0, 0.0, 52.0)
     # Key front-left warm-neutral
-    add_area_light("KeyLight", (-140.0, -210.0, 175.0), target, energy=520000.0, size=140.0, color=(1.0, 0.98, 0.96))
+    add_area_light("KeyLight", (-140.0, -210.0, 175.0), target, energy=360000.0, size=120.0, color=(1.0, 0.98, 0.96))
     # Fill front-right cool-soft
-    add_area_light("FillLight", (165.0, -170.0, 110.0), target, energy=260000.0, size=170.0, color=(0.92, 0.95, 1.0))
+    add_area_light("FillLight", (165.0, -170.0, 110.0), target, energy=140000.0, size=160.0, color=(0.90, 0.94, 1.0))
     # Rim back light to pop silhouette & hair strands
-    add_area_light("RimLight", (30.0, 190.0, 165.0), target, energy=360000.0, size=130.0, color=(0.96, 0.92, 1.0))
+    add_area_light("RimLight", (30.0, 190.0, 165.0), target, energy=260000.0, size=120.0, color=(0.96, 0.92, 1.0))
 
 
 def render_views(output_dir, views, resolution=(900, 900), samples=32):
@@ -54,7 +54,7 @@ def render_views(output_dir, views, resolution=(900, 900), samples=32):
     scene.render.resolution_y = resolution[1]
     scene.render.image_settings.file_format = "PNG"
     scene.view_settings.view_transform = "AgX"
-    scene.view_settings.look = "AgX - Medium Contrast"
+    scene.view_settings.look = "AgX - Base Contrast"
 
     setup_studio_lighting(scene)
 
