@@ -88,4 +88,5 @@ DEFAULT_FULL_VIEWS = {
     "04_back": {"loc": (-2.0, 250.0, 72.0), "target": (-2.0, 0.0, 52.0), "lens": 65.0},
     "05_closeup_face": {"loc": (8.0, -125.0, 74.0), "target": (8.0, -10.0, 72.0), "lens": 85.0},
     "06_closeup_creature": {"loc": (-32.0, -120.0, 40.0), "target": (-26.0, -8.0, 32.0), "lens": 85.0},
+    "07_closeup_outfit": {"loc": (2.0, -120.0, 38.0), "target": (6.0, -4.0, 30.0), "lens": 85.0},
 }

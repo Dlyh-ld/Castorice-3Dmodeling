@@ -47,19 +47,19 @@ def main():
 
     out_dir = os.path.join(ROOT_DIR, "outputs")
     os.makedirs(out_dir, exist_ok=True)
-    blend_path = os.path.join(out_dir, "castorice_stage3_head_hair.blend")
+    blend_path = os.path.join(out_dir, "castorice_stage4_outfit.blend")
     bpy.ops.wm.save_as_mainfile(filepath=blend_path)
 
-    render_dir = os.path.join(out_dir, "renders", "stage3_head_hair")
+    render_dir = os.path.join(out_dir, "renders", "stage4_outfit")
     views = {
         "01_front": DEFAULT_FULL_VIEWS["01_front"],
         "02_three_quarter_left": DEFAULT_FULL_VIEWS["02_three_quarter_left"],
         "03_three_quarter_right": DEFAULT_FULL_VIEWS["03_three_quarter_right"],
         "04_back": DEFAULT_FULL_VIEWS["04_back"],
-        "05_closeup_face": DEFAULT_FULL_VIEWS["05_closeup_face"],
+        "07_closeup_outfit": DEFAULT_FULL_VIEWS["07_closeup_outfit"],
     }
     rendered = render_views(render_dir, views, resolution=(800, 800), samples=28)
-    print("Stage 3 build complete:", blend_path)
+    print("Stage 4 build complete:", blend_path)
     print("Rendered:", rendered)
 
 
